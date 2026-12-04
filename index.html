@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you, my love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1030; --navy2:#141a4a; --purple:#7c4dff; --lilac:#c4b0ff; --white:#fff; --mist:#d9d6f2;
+  --card:rgba(11,16,48,.62); --line:rgba(196,176,255,.35);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#0b1030}}
+:root[data-theme="dark"]{--navy:#0b1030}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--white);line-height:1.6;background-color:var(--navy);
+  background:linear-gradient(180deg,var(--navy) 0,var(--navy2) 60%,var(--navy) 100%);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bg .fl{opacity:.5}
+.bg .sway{animation:sway 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{to{transform:rotate(3deg)}}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(11,16,48,.55) 0,rgba(11,16,48,.1) 100%)}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px 70px}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;line-height:1.1}
+h2{font-size:clamp(2rem,6vw,2.8rem);margin-bottom:10px}
+.sub{color:var(--mist);margin:0 0 24px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hero small{color:var(--lilac);font-size:1rem;margin-bottom:16px}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-style:italic;max-width:14ch;text-shadow:0 2px 24px rgba(11,16,48,.8)}
+.hero p{font-family:var(--serif);font-size:clamp(1.3rem,3.6vw,1.8rem);color:var(--mist);max-width:32ch;margin:20px 0 0;text-shadow:0 2px 18px rgba(11,16,48,.9)}
+.hint{margin-top:26px;color:var(--lilac)}
+
+/* heart gates */
+.step{margin-top:26px;border:1px solid var(--line);border-radius:28px;background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden}
+.gate{display:flex;align-items:center;gap:18px;width:100%;padding:20px 24px;background:none;text-align:left}
+.heart{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(135deg,var(--purple),#a98bff);box-shadow:0 0 0 0 rgba(124,77,255,.6);animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12);box-shadow:0 0 0 14px rgba(124,77,255,0)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.gate b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.gate span.t{color:var(--mist);font-size:.95rem}
+.step.locked .heart{animation:none;background:rgba(255,255,255,.12);box-shadow:none;filter:grayscale(1);opacity:.7}
+.step.locked .gate{cursor:not-allowed}
+.step.open .heart{animation:none}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.step.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.inner{padding:4px 24px 28px}
+
+.letter blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,4.6vw,2.2rem);line-height:1.35}
+.letter b{font-weight:600;color:var(--lilac)}
+
+.cloud{display:flex;flex-wrap:wrap;gap:10px}
+.cloud button{background:rgba(255,255,255,.08);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:1rem;transition:all .25s}
+.cloud button:hover{border-color:var(--lilac)}
+.cloud button.on{background:var(--purple);border-color:var(--purple);transform:scale(1.06);box-shadow:0 0 22px rgba(124,77,255,.6)}
+.cloud button.big{font-family:var(--serif);font-style:italic;font-size:1.35rem;padding:12px 24px}
+.count{color:var(--lilac);margin-top:16px;min-height:1.6em}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fact{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fact h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin:0 0 2px;color:var(--lilac)}
+.fact p{margin:0;color:var(--mist)}
+.fact.wide{grid-column:1/-1}
+.swatches{display:flex;gap:8px;margin-top:10px}
+.swatches span{width:30px;height:30px;border-radius:50%;border:2px solid #fff}
+.swatches .x{position:relative;background:#e11d48;opacity:.35}
+.swatches .x::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;background:#fff;transform:rotate(45deg)}
+
+.end{text-align:center;margin-top:50px;font-family:var(--serif);font-size:1.8rem;font-style:italic;color:var(--mist);opacity:0;transition:opacity 1s;text-shadow:0 2px 18px rgba(11,16,48,.9)}
+.end.show{opacity:1}
+.end span{display:block;font-family:var(--sans);font-size:.95rem;font-style:normal;margin-top:8px;color:var(--lilac)}
+.pop{position:fixed;z-index:5;pointer-events:none;font-size:1.6rem;animation:rise 1.4s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--dx),-180px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg class="bg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="lp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#f3ecff"/></linearGradient>
+    <linearGradient id="lb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5b34d6"/><stop offset="1" stop-color="#b39cff"/></linearGradient>
+    <radialGradient id="op" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cdb8ff"/></radialGradient>
+    <path id="pet" d="M100 130C58 100 58 40 100 4C142 40 142 100 100 130Z"/>
+    <symbol id="lotus" viewBox="0 0 200 140" overflow="visible">
+      <g fill="url(#lb)"><use href="#pet" transform="rotate(-72 100 130)"/><use href="#pet" transform="rotate(72 100 130)"/></g>
+      <g fill="url(#lp)" stroke="#fff" stroke-opacity=".5"><use href="#pet" transform="rotate(-45 100 130)"/><use href="#pet" transform="rotate(45 100 130)"/><use href="#pet" transform="rotate(-20 100 130)"/><use href="#pet" transform="rotate(20 100 130)"/><use href="#pet" transform="scale(.9) translate(11 14)"/></g>
+      <ellipse cx="100" cy="128" rx="14" ry="6" fill="#ffd86b" opacity=".85"/>
+    </symbol>
+    <symbol id="orchid" viewBox="0 0 200 200" overflow="visible">
+      <g fill="url(#op)" stroke="#9a7bff" stroke-opacity=".6">
+        <ellipse cx="100" cy="52" rx="28" ry="46"/>
+        <ellipse cx="52" cy="92" rx="50" ry="38" transform="rotate(-12 52 92)"/>
+        <ellipse cx="148" cy="92" rx="50" ry="38" transform="rotate(12 148 92)"/>
+        <ellipse cx="68" cy="140" rx="22" ry="42" transform="rotate(38 68 140)"/>
+        <ellipse cx="132" cy="140" rx="22" ry="42" transform="rotate(-38 132 140)"/>
+      </g>
+      <ellipse cx="100" cy="122" rx="15" ry="22" fill="#a23bd6"/>
+      <circle cx="100" cy="98" r="9" fill="#fff"/><circle cx="100" cy="98" r="4" fill="#ffd86b"/>
+    </symbol>
+  </defs>
+  <g class="fl">
+    <use class="sway" href="#lotus" x="-40" y="880" width="420" height="294"/>
+    <use class="sway" href="#lotus" x="470" y="40" width="300" height="210"/>
+    <use class="sway" href="#orchid" x="470" y="820" width="340" height="340"/>
+    <use class="sway" href="#orchid" x="-60" y="60" width="280" height="280"/>
+    <use href="#orchid" x="300" y="600" width="150" height="150" opacity=".5"/>
+    <use href="#lotus" x="150" y="400" width="140" height="98" opacity=".5"/>
+  </g>
+</svg>
+<div class="veil"></div>
+
+<main>
+  <section class="hero">
+    <small>made just for you, babe</small>
+    <h1>I’m sorry, my love.</h1>
+    <p>For the way I act when I’m frustrated. You deserve better than that.</p>
+    <div class="hint">Tap the hearts to open what I wrote 💜</div>
+  </section>
+
+  <div class="step" id="s1">
+    <button class="gate" aria-expanded="false"><div class="heart">💜</div><div><b>Heart one</b><span class="t">What I need to say</span></div></button>
+    <div class="body"><div><div class="inner letter">
+      <blockquote>“I’m sorry love for the way I act sometimes, all I want is <b>you</b> baby, keep being the way you are, don’t change, I love you babe, and I’m really sorry.”</blockquote>
+    </div></div></div>
+  </div>
+
+  <div class="step locked" id="s2">
+    <button class="gate" aria-expanded="false"><div class="heart">🔒</div><div><b>Heart two</b><span class="t">Why I love you (open heart one first)</span></div></button>
+    <div class="body"><div><div class="inner">
+      <p class="sub">Tap each one. Every single thing counts.</p>
+      <div class="cloud" id="cloud"></div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div></div></div>
+  </div>
+
+  <div class="step locked" id="s3">
+    <button class="gate" aria-expanded="false"><div class="heart">🔒</div><div><b>Heart three</b><span class="t">Things I remember about you (open heart two first)</span></div></button>
+    <div class="body"><div><div class="inner">
+      <div class="facts">
+        <div class="fact"><h3>Your flowers</h3><p>Lotus and orchids 🪷</p></div>
+        <div class="fact"><h3>Your colors</h3><p>Purple and navy blue. Never red.</p>
+          <div class="swatches" aria-label="Purple, navy, and a crossed-out red"><span style="background:#7c4dff"></span><span style="background:#0b1030"></span><span class="x"></span></div></div>
+        <div class="fact"><h3>Your music</h3><p>The Weeknd is your artist.</p></div>
+        <div class="fact"><h3>Your hair</h3><p>Brunette, not blonde.</p></div>
+        <div class="fact"><h3>Your birthday</h3><p>24th of August.</p></div>
+        <div class="fact"><h3>Our anniversary</h3><p>The 15th of every month. Next one: <b id="days">…</b></p></div>
+        <div class="fact"><h3>Your games</h3><p>You grind useless games like Raise a Catboy, then vanish from them forever.</p></div>
+        <div class="fact"><h3>Jumpscares</h3><p>You know they’re coming and still panic. I’ll protect you.</p></div>
+        <div class="fact wide"><h3>Us</h3><p>More than a month and a half together, and there’s so much more I remember that doesn’t fit here.</p></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="end" id="end">I love you, babe. <span>Everything that has anything to do with you.</span></div>
+</main>
+
+<script>
+(function(){
+  function burst(el){
+    var r=el.getBoundingClientRect(),em=['💜','💙','🪷','💜','✨'];
+    for(var i=0;i<9;i++){var p=document.createElement('span');p.className='pop';p.textContent=em[i%em.length];
+      p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      document.body.appendChild(p);setTimeout(function(x){x.remove()}.bind(null,p),1500);}
+  }
+  var steps=['s1','s2','s3'].map(function(id){return document.getElementById(id)});
+  var opened=0;
+  steps.forEach(function(s,i){
+    var g=s.querySelector('.gate'),h=s.querySelector('.heart');
+    g.onclick=function(){
+      if(s.classList.contains('locked'))return;
+      if(s.classList.contains('open'))return;
+      s.classList.add('open');g.setAttribute('aria-expanded','true');h.textContent='💖';burst(h);opened++;
+      setTimeout(function(){s.scrollIntoView({behavior:'smooth',block:'start'})},200);
+      var nx=steps[i+1];
+      if(nx){nx.classList.remove('locked');nx.querySelector('.heart').textContent='💜';
+        nx.querySelector('.t').textContent=['','Why I love you','Things I remember about you'][i+1]+' (tap the heart)';}
+      else document.getElementById('end').classList.add('show');
+    };
+  });
+
+  var reasons=["Your smile","Your beauty","You","The way you make me happy","The way we eventually solve it","You’re always there, even when you’re pissed off, and you never ghost me","Your cute joyful moments","Your personality","Your looks","Your sleepy side","Your eyes","Your cute nose","Your cute lips","Your pretty hair","Your energy","You working hard","You trying for me","You appreciating everything I do","You complimenting me every day and making me more confident","Your comfort","Your cuteness","Everything that has anything to do with you"];
+  var cloud=document.getElementById('cloud'),count=document.getElementById('count'),n=0;
+  reasons.forEach(function(r,i){
+    var b=document.createElement('button');b.textContent=r;b.setAttribute('aria-pressed','false');
+    if(i===2||i===reasons.length-1)b.className='big';
+    b.onclick=function(){
+      var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);n+=on?1:-1;if(on)burst(b);
+      count.textContent=n===0?'':(n===reasons.length?'That’s all of them. And there are still more. 💜':n+' of '+reasons.length+' so far…');
+    };
+    cloud.appendChild(b);
+  });
+
+  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),t=new Date(now.getFullYear(),now.getMonth(),15);
+  if(t<today)t=new Date(now.getFullYear(),now.getMonth()+1,15);
+  var d=Math.round((t-today)/864e5);
+  document.getElementById('days').textContent=d===0?'today! 💜':d+(d===1?' day':' days');
+})();
+</script>
+</body>
+</html>
